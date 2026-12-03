@@ -11,7 +11,7 @@
 set -eu
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 ARCH=${PHOREPOC_ARCH:-arm}
-case "$ARCH" in arm) AFL=--arm;; x32) AFL=;; *) echo "ARCH must be arm or x32 (got '$ARCH')"; exit 1;; esac
+case "$ARCH" in arm) AFL=--arm;; x32|arm64|x64) AFL=;; *) echo "ARCH must be arm, x32, arm64 or x64 (got '$ARCH')"; exit 1;; esac
 : "${PHOREPOC_PDK:?set PHOREPOC_PDK}" "${PHOREPOC_BUILD:?set PHOREPOC_BUILD}"
 LIC=
 for f in "$HERE/LICENSE" "$HERE/NOTICE"; do
